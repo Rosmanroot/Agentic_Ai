@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI | Terminal UI Generator</title>
+    <meta name="description" content="Standalone Agent AI UI Generator Simulation via Terminal">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Terminal Area -->
+        <aside class="terminal-panel glass-panel">
+            <div class="panel-header">
+                <div class="mac-buttons">
+                    <span class="btn close"></span>
+                    <span class="btn minimize"></span>
+                    <span class="btn expand"></span>
+                </div>
+                <div class="title">Agentic-AI Terminal</div>
+            </div>
+            
+            <div class="terminal-output" id="terminal-output">
+                <div class="line sys-msg">System Initialized. Agentic AI v1.0.0 is ready.</div>
+                <div class="line sys-msg">Type your prompt below to generate UI components.</div>
+                <div class="line sys-msg">Examples: "create login page", "register account", "build a dashboard".</div>
+            </div>
+
+            <div class="terminal-input-container">
+                <span class="prompt-symbol">❯</span>
+                <input type="text" id="terminal-input" placeholder="Enter command..." autocomplete="off" autofocus>
+            </div>
+        </aside>
+
+        <!-- Main Preview Area -->
+        <main class="preview-panel">
+            <header class="preview-header glass-panel">
+                <h1 class="glow-text">AI Canvas</h1>
+                <div class="status-indicator" id="status-indicator">
+                    <span class="dot"></span>
+                    <span class="status-text">Idle</span>
+                </div>
+            </header>
+
+            <div class="canvas-container" id="canvas-container">
+                <div class="empty-state">
+                    <div class="orb"></div>
+                    <p>Awaiting Instructions</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- UI Templates for Simulation -->
+    <template id="tpl-login">
+        <div class="ui-mockup glass-panel slide-up">
+            <h2>Welcome Back</h2>
+            <p>Sign in to your account</p>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="agent@ai.local" disabled>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" disabled>
+            </div>
+            <button class="mock-btn primary">Login</button>
+        </div>
+    </template>
+
+    <template id="tpl-register">
+        <div class="ui-mockup glass-panel slide-up">
+            <h2>Create Account</h2>
+            <p>Join our Agent AI platform</p>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe" disabled>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="agent@ai.local" disabled>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" disabled>
+            </div>
+            <button class="mock-btn primary">Register</button>
+        </div>
+    </template>
+
+    <template id="tpl-dashboard">
+        <div class="ui-mockup dashboard-mockup slide-up">
+            <div class="dash-header">
+                <h2>Overview</h2>
+                <button class="mock-btn outline">Export</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <h3>Total Users</h3>
+                    <div class="value">12,450</div>
+                    <div class="trend positive">+15%</div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h3>Revenue</h3>
+                    <div class="value">$45,200</div>
+                    <div class="trend positive">+8%</div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h3>Active Sessions</h3>
+                    <div class="value">842</div>
+                    <div class="trend negative">-3%</div>
+                </div>
+            </div>
+            <div class="chart-mockup glass-panel">
+                <div class="bar" style="height: 40%"></div>
+                <div class="bar" style="height: 70%"></div>
+                <div class="bar" style="height: 50%"></div>
+                <div class="bar" style="height: 90%"></div>
+                <div class="bar" style="height: 60%"></div>
+                <div class="bar" style="height: 80%"></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-profile">
+        <div class="ui-mockup profile-mockup glass-panel slide-up">
+            <div class="avatar-glow"></div>
+            <h2>AI Assistant</h2>
+            <p class="role">Frontend Generator Agent</p>
+            <div class="badges">
+                <span class="badge">React</span>
+                <span class="badge">Tailwind</span>
+                <span class="badge">UI/UX</span>
+            </div>
+            <button class="mock-btn primary">Follow</button>
+        </div>
+    </template>
+    
+    <template id="tpl-unknown">
+        <div class="ui-mockup error-mockup glass-panel slide-up">
+            <div class="error-icon">⚠️</div>
+            <h2>Prompt Not Recognized</h2>
+            <p>I am a simple mockup simulator.</p>
+            <p>Please try: "login", "dashboard", or "profile".</p>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
